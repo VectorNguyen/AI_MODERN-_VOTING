@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #070a12;
+  --glass-bg: rgba(15, 23, 42, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-hover: rgba(99, 102, 241, 0.45);
+}
+
+html,
+body {
+  background-color: var(--bg-obsidian);
+  color: #f8fafc;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.aurora-bg {
+  background-color: #070a12;
+  background-image:
+    radial-gradient(60% 45% at 12% 0%, rgba(99, 102, 241, 0.16) 0%, transparent 65%),
+    radial-gradient(50% 40% at 88% 4%, rgba(34, 211, 238, 0.12) 0%, transparent 60%),
+    radial-gradient(45% 40% at 50% 100%, rgba(139, 92, 246, 0.09) 0%, transparent 70%);
+}
+
+.glass-panel {
+  background: rgba(15, 23, 42, 0.64);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-elevated {
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #a5b4fc 0%, #818cf8 38%, #38bdf8 75%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cta-gradient {
+  background: linear-gradient(135deg, #6366f1 0%, #7c3aed 48%, #06b6d4 100%);
+}
+
+.cta-gradient:hover {
+  background: linear-gradient(135deg, #4f46e5 0%, #6d28d9 48%, #0891b2 100%);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-box {
+  background: linear-gradient(
+    90deg,
+    rgba(30, 41, 59, 0.55) 25%,
+    rgba(51, 65, 85, 0.7) 50%,
+    rgba(30, 41, 59, 0.55) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-box {
+    animation: none;
+  }
+}
