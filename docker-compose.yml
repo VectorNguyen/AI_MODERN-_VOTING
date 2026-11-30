@@ -1,0 +1,47 @@
+services:
+  be:
+    build:
+      context: .
+      dockerfile: BE/Dockerfile
+    container_name: ai-voting-be
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      NODE_ENV: production
+      PORT: "4000"
+      DB_PATH: /app/data/voting.db
+      GOOGLE_SHEET_CSV_URL: ${GOOGLE_SHEET_CSV_URL:-https://docs.google.com/spreadsheets/d/10jBJAt68jSR1cXLyDQuTV93GTu0tZ_9CfXqbzLTCAVg/export?format=csv&gid=0}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123456}
+      SESSION_SECRET: ${SESSION_SECRET:-change-this-to-a-long-random-secret-at-least-32-chars}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      IP_HASH_SALT: ${IP_HASH_SALT:-ai-thuc-chien-2026-salt}
+    volumes:
+      - voting_data:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:4000/api/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  fe:
+    build:
+      context: .
+      dockerfile: FE/Dockerfile
+      args:
+        BE_INTERNAL_URL: http://be:4000
+    container_name: ai-voting-fe
+    restart: unless-stopped
+    depends_on:
+      be:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      BE_INTERNAL_URL: http://be:4000
+
+volumes:
+  voting_data:

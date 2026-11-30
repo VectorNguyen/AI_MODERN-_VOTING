@@ -1,0 +1,58 @@
+name: CI — AI Modern Voting
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  be:
+    name: Backend (BE) — Typecheck, Tests & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: BE Typecheck (strict)
+        run: npm run typecheck:be
+
+      - name: BE Unit & Anti-Cheating Tests
+        run: npm run test:be
+
+      - name: BE Build
+        run: npm run build:be
+
+  fe:
+    name: Frontend (FE) — Typecheck, Tests & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: FE Typecheck (strict)
+        run: npm run typecheck:fe
+
+      - name: FE Component Tests
+        run: npm run test:fe
+
+      - name: FE Production Build
+        run: npm run build:fe
