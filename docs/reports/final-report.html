@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Báo Cáo Tổng Kết Dự Án — Website Bình Chọn Sản Phẩm Web AI Thực Chiến</title>
+  <style>
+    :root {
+      --bg: #070A12;
+      --surface: #0F172A;
+      --surface-2: #131E38;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-accent: rgba(99, 102, 241, 0.38);
+      --text: #F8FAFC;
+      --text-soft: #CBD5E1;
+      --muted: #94A3B8;
+      --indigo: #6366F1;
+      --violet: #8B5CF6;
+      --cyan: #22D3EE;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --rose: #F43F5E;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(60% 40% at 10% 0%, rgba(99, 102, 241, 0.17), transparent 65%),
+        radial-gradient(50% 35% at 92% 4%, rgba(34, 211, 238, 0.13), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    a { color: #38BDF8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Sticky Top Navigation / Table of Contents */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 10, 18, 0.86);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      color: #FFFFFF;
+      letter-spacing: 0.02em;
+    }
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #6366F1, #8B5CF6, #22D3EE);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .toc-links a {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .toc-links a:hover {
+      color: #FFFFFF;
+      text-decoration: none;
+      background: rgba(99, 102, 241, 0.16);
+      border-color: rgba(99, 102, 241, 0.35);
+    }
+    .print-btn {
+      background: linear-gradient(135deg, #6366F1, #06B6D4);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    /* Hero Cover */
+    .hero {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.68));
+      border: 1px solid var(--border-accent);
+      border-radius: 24px;
+      padding: 36px 34px;
+      margin-bottom: 28px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #A5B4FC;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+    }
+    .hero h1 {
+      margin: 14px 0 10px;
+      font-size: 36px;
+      line-height: 1.2;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFFFFF 0%, #A5B4FC 45%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-desc {
+      margin: 0;
+      max-width: 820px;
+      font-size: 15px;
+      color: var(--text-soft);
+    }
+    .hero-meta {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .kpi-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      break-inside: avoid;
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .kpi-val {
+      margin-top: 8px;
+      font-size: 28px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .kpi-sub { margin-top: 4px; font-size: 12px; color: var(--text-soft); }
+
+    /* Section Card */
+    .section {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      scroll-margin-top: 76px;
+    }
+    .section-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #38BDF8;
+    }
+    .section h2 {
+      margin: 4px 0 8px;
+      font-size: 22px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .section-lead {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: var(--text-soft);
+    }
+
+    /* Two/Four-column Feature Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      background: rgba(7, 10, 18, 0.52);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      break-inside: avoid;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 700; color: #FFFFFF; }
+    .card p, .card li { font-size: 13px; color: var(--text-soft); margin: 0; }
+    .card ul { margin: 8px 0 0; padding-left: 18px; }
+    .card li { margin-bottom: 5px; }
+
+    /* Anti-cheating Layer Cards */
+    .layer-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      background: rgba(244, 63, 94, 0.16);
+      color: #FDA4AF;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+
+    /* SVG Diagram Wrapper */
+    .diagram-box {
+      background: rgba(7, 10, 18, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      max-width: 100%;
+      overflow-x: auto;
+      break-inside: avoid;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    /* Screenshot Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .shot-card {
+      background: rgba(7, 10, 18, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      break-inside: avoid;
+    }
+    .shot-thumb-wrap {
+      position: relative;
+      height: 290px;
+      overflow: hidden;
+      background: #050810;
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--border);
+    }
+    .shot-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .shot-thumb-wrap:hover img { transform: scale(1.02); }
+    .shot-thumb-wrap.mobile-frame img {
+      object-fit: contain;
+      padding: 10px;
+    }
+    .shot-caption {
+      padding: 14px 16px;
+    }
+    .shot-caption h3 { margin: 0 0 4px; font-size: 14px; font-weight: 700; color: #FFFFFF; }
+    .shot-caption p { margin: 0; font-size: 12px; color: var(--muted); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: rgba(30, 41, 59, 0.72);
+      color: #CBD5E1;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    tr { break-inside: avoid; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: ui-monospace, monospace;
+      white-space: nowrap;
+    }
+    .badge.ok { background: rgba(16, 185, 129, 0.16); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge.info { background: rgba(99, 102, 241, 0.16); color: #A5B4FC; border: 1px solid rgba(99, 102, 241, 0.35); }
+    .badge.warn { background: rgba(245, 158, 11, 0.16); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.35); }
+
+    /* Code Blocks */
+    pre {
+      margin: 10px 0 0;
+      background: #050810;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      color: #E2E8F0;
+      line-height: 1.55;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 92vh;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.7);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-3, .gallery-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 26px; }
+    }
+
+    @page { size: A4 portrait; margin: 12mm; }
+    @media print {
+      body { background: #FFFFFF !important; color: #0F172A !important; }
+      .topbar, .no-print, .lightbox { display: none !important; }
+      .hero, .kpi-card, .section, .card, .shot-card, .diagram-box {
+        background: #FFFFFF !important;
+        border-color: #CBD5E1 !important;
+        color: #0F172A !important;
+      }
+      .hero h1 { background: none !important; color: #1E1B4B !important; -webkit-text-fill-color: #1E1B4B !important; }
+      h2, h3, .kpi-val { color: #0F172A !important; }
+      p, li, td, .hero-desc, .section-lead, .kpi-sub, .kpi-label, .hero-meta { color: #334155 !important; }
+      th { background: #F1F5F9 !important; color: #0F172A !important; }
+      pre { background: #F8FAFC !important; color: #0F172A !important; border-color: #CBD5E1 !important; }
+      .shot-thumb-wrap { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Mục lục báo cáo">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true">✦</span>
+        <span>AI MODERN VOTING · FINAL REPORT</span>
+      </div>
+      <div class="toc-links">
+        <a href="#tong-quan">Tổng quan &amp; SRS</a>
+        <a href="#kien-truc">Kiến trúc</a>
+        <a href="#chong-gian-lan">Chống gian lận</a>
+        <a href="#gallery">Ảnh thực tế</a>
+        <a href="#kiem-thu">Kiểm thử &amp; CI</a>
+        <a href="#backlog">Project #5</a>
+        <a href="#khoi-chay">Khởi chạy</a>
+      </div>
+      <button type="button" class="print-btn no-print" onclick="window.print()">In / Lưu PDF</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <header class="hero">
+      <span class="pill">Báo Cáo Tổng Kết Dự Án · AI Thực Chiến 2026</span>
+      <h1>Website Bình Chọn Sản Phẩm Web — AI Thực Chiến</h1>
+      <p class="hero-desc">
+        Báo cáo hoàn thiện toàn trình từ khâu phân tích dữ liệu thật Google Sheet CSV, viết SRS &amp; Kiến trúc theo chuẩn
+        <strong>open-sdlc-skills</strong>, thiết kế Dark Luxury Glassmorphism trên <strong>Stitch MCP</strong>, triển khai
+        2 workspace tách biệt <code>BE/</code> &amp; <code>FE/</code>, kiểm thử chống gian lận &amp; Playwright E2E, đến đóng gói Docker &amp; CI xanh 100%.
+      </p>
+      <div class="hero-meta">
+        <span><strong>Repository:</strong> <a href="https://github.com/VectorNguyen/AI_MODERN-_VOTING" target="_blank" rel="noopener noreferrer">VectorNguyen/AI_MODERN-_VOTING</a></span>
+        <span><strong>Project Board:</strong> <a href="https://github.com/users/VectorNguyen/projects/5" target="_blank" rel="noopener noreferrer">GitHub Project #5 (10/10 Done)</a></span>
+        <span><strong>Ngày hoàn tất:</strong> <span class="mono">2026-11-30</span></span>
+      </div>
+    </header>
+
+    <!-- Top KPIs -->
+    <section class="kpi-grid" aria-label="Chỉ số hoàn thành dự án">
+      <div class="kpi-card">
+        <div class="kpi-label">Tiến độ GitHub Project #5</div>
+        <div class="kpi-val mono" style="color:#34D399">100%</div>
+        <div class="kpi-sub">10 / 10 Issues đã đóng &amp; Done</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Kiểm thử tự động (BE + FE)</div>
+        <div class="kpi-val mono" style="color:#38BDF8">24 / 24</div>
+        <div class="kpi-sub">18 BE tests + 6 FE tests · 0 lỗi</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Playwright E2E &amp; UI Audit</div>
+        <div class="kpi-val mono" style="color:#A5B4FC">0 Lỗi</div>
+        <div class="kpi-sub">0 console · 0 hydration · 0 overflow</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Dữ liệu thực tế Google Sheet</div>
+        <div class="kpi-val mono" style="color:#FCD34D">7 Nhóm</div>
+        <div class="kpi-sub">34 thành viên · tự bắt cảnh báo anomaly</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Overview, SDLC & SRS -->
+    <section id="tong-quan" class="section">
+      <span class="section-tag">01 · Product &amp; Requirements</span>
+      <h2>Bài Toán, Quy Trình open-sdlc-skills &amp; Phân Tích Dữ Liệu Thật</h2>
+      <p class="section-lead">
+        Dự án được triển khai bài bản theo vòng đời <code>open-sdlc-skills</code> kết hợp <code>frontend-ui-engineering</code> và <code>verification-before-completion</code>.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Product: Define (SRS)</h3>
+          <p>Xác định rõ 3 nhóm người dùng (Sinh viên cử tri, Ban tổ chức <code>/admin</code>, Khán giả), bộ chỉ số thành công đo lường được và 8 User Stories ưu tiên (<code>S1..S8</code>) lưu tại <code>docs/product/srs-voting-web.md</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Architect: Design &amp; Stitch UI</h3>
+          <p>Tài liệu kiến trúc chi tiết tại <code>docs/architecture/voting-web.md</code> cùng 4 màn hình chuẩn Gala Dark Luxury Glassmorphism tạo từ Stitch MCP (<code>docs/design/</code>) dùng chung 1 Design System duy nhất.</p>
+        </div>
+        <div class="card">
+          <h3>PM: Sprint Delivery</h3>
+          <p>Chia Sprint 2026-W49 thành Umbrella Epic (<code>#10</code>), Release Verification Ticket (<code>#9</code>) và 8 child stories (<code>#1..#8</code>) gắn đầy đủ nhãn, ước lượng P50/P80 và đồng bộ 100% lên GitHub Project #5.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Kết quả phân tích &amp; xử lý dữ liệu thật từ Google Sheet CSV</h3>
+        <ul>
+          <li><strong>Cấu trúc thực tế:</strong> Bỏ cột <code>A</code> trống và bỏ hoàn toàn bảng thống kê phụ bên phải (cột <code>I–K</code>); đọc header chuẩn dòng 5 (<code>Khối nhóm, STT, Tên nhóm, Họ và tên, MSSV, Đề tài</code>).</li>
+          <li><strong>Xử lý ô gộp (Merged Cells):</strong> Forward-fill <code>Khối nhóm</code>, đồng thời forward-fill <code>Tên nhóm</code> &amp; <code>Đề tài</code> trong phạm vi khối và tự động <em>reset</em> khi chuyển sang khối nhóm mới.</li>
+          <li><strong>Bất thường thực tế được phát hiện &amp; xử lý an toàn:</strong> Trim khoảng trắng cuối (<code>Ngô Thị Kim Ngân </code>, <code>SS204050 </code>), bỏ qua dòng STT 5 trống (Nhóm 5), phát hiện thành viên thiếu MSSV (dòng 15) hoặc thiếu Họ tên (dòng 27) để đưa vào bảng cảnh báo <code>/admin</code> mà không tạo khóa vote rỗng hay chip rỗng trên UI.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 2: Architecture -->
+    <section id="kien-truc" class="section">
+      <span class="section-tag">02 · System Architecture</span>
+      <h2>Kiến Trúc 2 Workspace Tách Biệt (BE/ + FE/) &amp; Luồng Đồng Bộ</h2>
+      <p class="section-lead">
+        Tổ chức monorepo npm workspaces gọn gàng: Frontend proxy same-origin <code>/api/*</code> sang Backend để Cookie <code>HttpOnly; SameSite=Lax</code> vận hành an toàn mà không cần CORS mở rộng.
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 980 280" role="img" aria-label="Sơ đồ kiến trúc BE và FE của hệ thống AI Modern Voting">
+          <defs>
+            <linearGradient id="arch-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6366F1" />
+              <stop offset="100%" stop-color="#22D3EE" />
+            </linearGradient>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+            </marker>
+          </defs>
+          <!-- Browser -->
+          <rect x="20" y="75" width="175" height="120" rx="14" fill="#0F172A" stroke="#6366F1" stroke-width="1.6" />
+          <text x="107" y="108" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">Trình duyệt</text>
+          <text x="107" y="130" text-anchor="middle" fill="#94A3B8" font-size="11.5">Desktop 1440px</text>
+          <text x="107" y="148" text-anchor="middle" fill="#94A3B8" font-size="11.5">Mobile 375px</text>
+          <text x="107" y="172" text-anchor="middle" fill="#38BDF8" font-size="11" font-family="monospace">Cookie HttpOnly</text>
+
+          <!-- FE -->
+          <rect x="245" y="55" width="215" height="160" rx="14" fill="#0F172A" stroke="#8B5CF6" stroke-width="1.6" />
+          <text x="352" y="88" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">FE/ (Next.js 15)</text>
+          <text x="352" y="110" text-anchor="middle" fill="#CBD5E1" font-size="11.5">React 19 · TypeScript strict</text>
+          <text x="352" y="129" text-anchor="middle" fill="#CBD5E1" font-size="11.5">Tailwind v4 · Framer Motion</text>
+          <text x="352" y="148" text-anchor="middle" fill="#CBD5E1" font-size="11.5">Zod · Confetti · Sonner</text>
+          <rect x="267" y="168" width="171" height="28" rx="8" fill="rgba(99,102,241,0.2)" stroke="rgba(99,102,241,0.45)" />
+          <text x="352" y="186" text-anchor="middle" fill="#A5B4FC" font-size="11" font-family="monospace">Rewrite /api/* → BE</text>
+
+          <!-- BE -->
+          <rect x="515" y="35" width="225" height="205" rx="14" fill="#0F172A" stroke="#22D3EE" stroke-width="1.6" />
+          <text x="627" y="66" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">BE/ (Node.js 24 + TS)</text>
+          <text x="627" y="88" text-anchor="middle" fill="#CBD5E1" font-size="11.5">Express + Zod Validation</text>
+          <text x="627" y="108" text-anchor="middle" fill="#FDA4AF" font-size="11.5">4-Layer Anti-Cheating</text>
+          <text x="627" y="128" text-anchor="middle" fill="#34D399" font-size="11.5">SSE Hub (/leaderboard/stream)</text>
+          <text x="627" y="148" text-anchor="middle" fill="#FCD34D" font-size="11.5">Sheet CSV Syncer + Cache</text>
+          <text x="627" y="168" text-anchor="middle" fill="#38BDF8" font-size="11.5">Standalone HTML Report</text>
+          <rect x="537" y="188" width="181" height="32" rx="8" fill="rgba(16,185,129,0.16)" stroke="rgba(16,185,129,0.45)" />
+          <text x="627" y="208" text-anchor="middle" fill="#34D399" font-size="11" font-family="monospace">HMAC HttpOnly Session</text>
+
+          <!-- SQLite & Google Sheet -->
+          <rect x="795" y="35" width="165" height="90" rx="14" fill="#0F172A" stroke="#10B981" stroke-width="1.6" />
+          <text x="877" y="68" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">node:sqlite (WAL)</text>
+          <text x="877" y="89" text-anchor="middle" fill="#34D399" font-size="10.5" font-family="monospace">UNIQUE(mssv)</text>
+          <text x="877" y="107" text-anchor="middle" fill="#34D399" font-size="10.5" font-family="monospace">CHECK(self ≠ target)</text>
+
+          <rect x="795" y="150" width="165" height="90" rx="14" fill="#0F172A" stroke="#F59E0B" stroke-width="1.6" />
+          <text x="877" y="183" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">Google Sheet CSV</text>
+          <text x="877" y="204" text-anchor="middle" fill="#FCD34D" font-size="10.5">Live Export (gid=0)</text>
+          <text x="877" y="221" text-anchor="middle" fill="#94A3B8" font-size="10.5">Forward-Fill + NFC</text>
+
+          <!-- Arrows -->
+          <line x1="195" y1="135" x2="242" y2="135" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)" />
+          <line x1="460" y1="135" x2="512" y2="135" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)" />
+          <line x1="740" y1="80" x2="792" y2="80" stroke="#34D399" stroke-width="2" marker-end="url(#arrow)" />
+          <line x1="740" y1="195" x2="792" y2="195" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrow)" />
+        </svg>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Workspace BE/ — API Endpoints</h3>
+          <ul>
+            <li><code>GET /api/health</code>, <code>GET /api/groups</code> (cache TTL 60s), <code>GET /api/leaderboard</code>, <code>GET /api/leaderboard/stream</code> (SSE).</li>
+            <li><code>POST /api/voter/verify</code>, <code>POST /api/votes</code> (atomic lock).</li>
+            <li><code>POST /api/admin/login|logout</code>, <code>GET /api/admin/session</code>, <code>GET /api/admin/overview</code>.</li>
+            <li><code>POST /api/admin/sync-sheet</code>, <code>PATCH /api/admin/settings</code>, <code>PATCH /api/admin/groups/:id</code>, <code>GET /api/admin/audit-logs</code>, <code>GET /api/admin/report.html</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Workspace FE/ — Trải nghiệm &amp; Hiệu ứng</h3>
+          <ul>
+            <li>Font tiếng Việt chuẩn (<code>Be Vietnam Pro</code> + <code>JetBrains Mono</code>) qua <code>next/font/google</code>.</li>
+            <li>Hiệu ứng 60fps: <code>layoutId</code> tab bar, staggered reveal, spotlight theo chuột, spring progress bar, confetti &amp; biên nhận mã <code>ATC-XXXXXXXX</code>.</li>
+            <li>Đủ mọi trạng thái: Shimmer Skeleton, Empty, Error + Retry, Blind Mode, Khóa nhóm mình, Cổng đóng.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 4 Anti-Cheating Layers -->
+    <section id="chong-gian-lan" class="section">
+      <span class="section-tag">03 · Security &amp; Fairness</span>
+      <h2>4 Lớp Bảo Vệ Chống Gian Lận Bắt Buộc (FE + BE + DB)</h2>
+      <p class="section-lead">
+        Mọi kiểm tra cốt lõi đều thực thi độc lập tại Backend và CSDL — tuyệt đối không tin dữ liệu trạng thái do trình duyệt gửi lên.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="layer-num">LỚP 1 · 403 VOTER_NOT_FOUND</span>
+          <h3>Xác thực cặp (Họ và tên, MSSV) chuẩn NFC</h3>
+          <p>Chuẩn hóa Unicode <strong>NFC</strong>, xóa khoảng trắng thừa đầu/cuối và gộp nhiều dấu cách liên tiếp; so sánh không phân biệt hoa/thường cho cả MSSV lẫn Họ tên tiếng Việt (<code>Đ/đ</code>, dấu tổ hợp NFD từ macOS/iOS).</p>
+        </div>
+        <div class="card">
+          <span class="layer-num">LỚP 2 · 403 SELF_VOTE_FORBIDDEN</span>
+          <h3>Cấm tuyệt đối tự bình chọn nhóm mình</h3>
+          <p>Frontend khóa nút bình chọn nhóm mình (<em>"Nhóm của bạn — Không thể tự vote"</em>). Backend tự tra nhóm từ bảng <code>members</code> theo MSSV (phớt lờ mọi trường <code>voterGroupId</code> giả mạo) kết hợp ràng buộc cứng SQLite <code>CHECK (voter_group_id &lt;&gt; target_group_id)</code>.</p>
+        </div>
+        <div class="card">
+          <span class="layer-num">LỚP 3 · 409 ALREADY_VOTED</span>
+          <h3>Mỗi MSSV chỉ vote 1 lần &amp; Chống Race-Condition</h3>
+          <p>Toàn bộ quá trình kiểm tra cổng mở, xác thực và ghi phiếu diễn ra trong transaction nguyên tử <code>BEGIN IMMEDIATE</code> cùng khóa <code>UNIQUE(mssv_normalized)</code>. Kiểm thử 10 request song song đồng thời chỉ ghi đúng 1 phiếu và trả <code>409</code> cho 9 request còn lại.</p>
+        </div>
+        <div class="card">
+          <span class="layer-num">LỚP 4 · 429 / 403 + AUDIT LOG</span>
+          <h3>Rate Limit theo IP, Đóng cổng &amp; Audit Log</h3>
+          <p>Sliding-window rate limiter chống brute-force theo IP, khóa cứng khi cổng đóng (<code>403 VOTING_CLOSED</code>), ẩn số phiếu ở tầng API khi bật Blind Mode, và ghi bất biến mọi lượt hợp lệ lẫn gian lận vào <code>audit_logs</code> (ẩn bớt MSSV ở public).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Real Playwright Screenshot Gallery -->
+    <section id="gallery" class="section">
+      <span class="section-tag">04 · Visual Evidence (Playwright Chromium)</span>
+      <h2>Gallery Ảnh Chụp Màn Hình Thực Tế (Desktop 1440px &amp; Mobile 375px)</h2>
+      <p class="section-lead">
+        Toàn bộ ảnh dưới đây được chụp tự động bởi <code>e2e/verify.mjs</code> trên bản build production chạy thật cùng dữ liệu Google Sheet thật (bấm vào ảnh để phóng to).
+      </p>
+
+      <div class="gallery-grid">
+        <figure class="shot-card">
+          <div class="shot-thumb-wrap" onclick="openLightbox(this)">
+            <img src="../../e2e/screenshots/01-home-desktop-initial.png" alt="Trang chủ bình chọn Desktop 1440px trạng thái ban đầu" />
+          </div>
+          <figcaption class="shot-caption">
+            <h3>1. Trang chủ Bình chọn — Desktop 1440px (Ban đầu)</h3>
+            <p>Navbar kính mờ Live Đang mở, Hero KPI trực tiếp, Thanh xác thực sinh viên và lưới 3 cột 7 nhóm đồng bộ từ Google Sheet.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card">
+          <div class="shot-thumb-wrap" onclick="openLightbox(this)">
+            <img src="../../e2e/screenshots/02-home-desktop-verified.png" alt="Trạng thái đã xác thực sinh viên và khóa tự vote nhóm mình" />
+          </div>
+          <figcaption class="shot-caption">
+            <h3>2. Xác thực &amp; Khóa Tự Vote Nhóm Mình — Desktop</h3>
+            <p>Sau khi xác thực Huỳnh Khắc Kiệt (CE200178), thẻ Nhóm 1 (Anti-Antigravity) tự động chuyển sang trạng thái khóa không thể tự bình chọn.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card">
+          <div class="shot-thumb-wrap" onclick="openLightbox(this)">
+            <img src="../../e2e/screenshots/03-vote-receipt-desktop.png" alt="Modal biên nhận bình chọn thành công kèm mã xác thực" />
+          </div>
+          <figcaption class="shot-caption">
+            <h3>3. Biên Nhận Bình Chọn Thành Công (Confetti + Receipt)</h3>
+            <p>Hiển thị mã xác thực duy nhất (ATC-XXXXXXXX), MSSV ẩn danh, thời gian ghi nhận và điều hướng nhanh sang Bảng xếp hạng.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card">
+          <div class="shot-thumb-wrap" onclick="openLightbox(this)">
+            <img src="../../e2e/screenshots/04-leaderboard-desktop.png" alt="Bảng xếp hạng Realtime với sân khấu Top 3 Podium kim loại" />
+          </div>
+          <figcaption class="shot-caption">
+            <h3>4. Bảng Xếp Hạng Realtime &amp; Top 3 Podium — Desktop</h3>
+            <p>Sân khấu Vàng/Bạc/Đồng, thanh tiến độ phần trăm động, kết nối Realtime SSE và Nhật ký công khai đã che MSSV.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card">
+          <div class="shot-thumb-wrap" onclick="openLightbox(this)">
+            <img src="../../e2e/screenshots/05-admin-desktop.png" alt="Trang quản trị /admin với bảng điều khiển và Audit Log" />
+          </div>
+          <figcaption class="shot-caption">
+            <h3>5. Trung Tâm Quản Trị /admin — Desktop</h3>
+            <p>Bảo mật Cookie HttpOnly, công tắc Mở/Đóng cổng &amp; Blind Mode, cảnh báo dữ liệu Sheet, bảng sửa Link Demo, thống kê gian lận &amp; Audit Log.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card">
+          <div class="shot-thumb-wrap mobile-frame" onclick="openLightbox(this)">
+            <img src="../../e2e/screenshots/06-home-mobile-375.png" alt="Giao diện Trang chủ Mobile 375px 1 cột responsive" />
+          </div>
+          <figcaption class="shot-caption">
+            <h3>6. Trang Chủ Bình Chọn — Mobile 375×812</h3>
+            <p>Bố cục 1 cột tối ưu ngón tay cái, scrollWidth = 375px (0 tràn ngang), khóa tự vote rõ ràng trên màn hình nhỏ.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card">
+          <div class="shot-thumb-wrap mobile-frame" onclick="openLightbox(this)">
+            <img src="../../e2e/screenshots/07-leaderboard-mobile-375.png" alt="Bảng xếp hạng Realtime trên Mobile 375px" />
+          </div>
+          <figcaption class="shot-caption">
+            <h3>7. Bảng Xếp Hạng Realtime — Mobile 375×812</h3>
+            <p>Hạng 1 Quán Quân đứng đầu gọn gàng, thanh % sắc nét, Public Audit Log dễ đọc, 0 lỗi tràn khung.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card">
+          <div class="shot-thumb-wrap mobile-frame" onclick="openLightbox(this)">
+            <img src="../../e2e/screenshots/08-admin-mobile-375.png" alt="Màn hình đăng nhập Quản trị /admin trên Mobile 375px" />
+          </div>
+          <figcaption class="shot-caption">
+            <h3>8. Cổng Đăng Nhập /admin — Mobile 375×812</h3>
+            <p>Biểu mẫu đăng nhập kính mờ căn giữa sạch đẹp, dễ thao tác trên điện thoại, 0 lỗi console/hydration.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 5: Test Results & CI Matrix -->
+    <section id="kiem-thu" class="section">
+      <span class="section-tag">05 · Quality Gate &amp; Verification</span>
+      <h2>Kết Quả Kiểm Thử Tự Động, Chống Gian Lận &amp; GitHub Actions CI</h2>
+      <p class="section-lead">
+        Toàn bộ cổng kiểm duyệt chạy thật và vượt qua 100% ở cả môi trường local lẫn GitHub Actions Ubuntu (Node.js 24).
+      </p>
+
+      <!-- Visual SVG Quality Summary -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 920 175" role="img" aria-label="Biểu đồ kết quả kiểm duyệt chất lượng đạt 100 phần trăm">
+          <defs>
+            <linearGradient id="qa-green" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#10B981" />
+              <stop offset="100%" stop-color="#22D3EE" />
+            </linearGradient>
+          </defs>
+          <g transform="translate(0, 14)">
+            <text x="10" y="18" fill="#F8FAFC" font-size="13" font-weight="700">TypeScript Strict (BE + FE)</text>
+            <rect x="260" y="6" width="520" height="18" rx="9" fill="#1E293B" />
+            <rect x="260" y="6" width="520" height="18" rx="9" fill="url(#qa-green)" />
+            <text x="908" y="20" text-anchor="end" fill="#34D399" font-size="12" font-weight="700" font-family="monospace">0 lỗi (100%)</text>
+          </g>
+          <g transform="translate(0, 52)">
+            <text x="10" y="18" fill="#F8FAFC" font-size="13" font-weight="700">BE Unit + Anti-Cheating + Report</text>
+            <rect x="260" y="6" width="520" height="18" rx="9" fill="#1E293B" />
+            <rect x="260" y="6" width="520" height="18" rx="9" fill="url(#qa-green)" />
+            <text x="908" y="20" text-anchor="end" fill="#34D399" font-size="12" font-weight="700" font-family="monospace">18 / 18 PASS</text>
+          </g>
+          <g transform="translate(0, 90)">
+            <text x="10" y="18" fill="#F8FAFC" font-size="13" font-weight="700">FE Component Tests (Vitest + RTL)</text>
+            <rect x="260" y="6" width="520" height="18" rx="9" fill="#1E293B" />
+            <rect x="260" y="6" width="520" height="18" rx="9" fill="url(#qa-green)" />
+            <text x="908" y="20" text-anchor="end" fill="#34D399" font-size="12" font-weight="700" font-family="monospace">6 / 6 PASS</text>
+          </g>
+          <g transform="translate(0, 128)">
+            <text x="10" y="18" fill="#F8FAFC" font-size="13" font-weight="700">Playwright E2E (1440px &amp; 375px)</text>
+            <rect x="260" y="6" width="520" height="18" rx="9" fill="#1E293B" />
+            <rect x="260" y="6" width="520" height="18" rx="9" fill="url(#qa-green)" />
+            <text x="908" y="20" text-anchor="end" fill="#34D399" font-size="12" font-weight="700" font-family="monospace">PASS · 0 Lỗi UI</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kịch bản kiểm thử chống gian lận &amp; hệ thống</th>
+              <th>Cơ chế kiểm chứng</th>
+              <th>Kết quả kỳ vọng</th>
+              <th>Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Sai Họ tên / MSSV hoặc thành viên thiếu MSSV</td>
+              <td><code>BE/tests/anti-cheating.test.ts</code> + E2E</td>
+              <td class="mono">403 VOTER_NOT_FOUND + Audit Log</td>
+              <td><span class="badge ok">PASS</span></td>
+            </tr>
+            <tr>
+              <td>Unicode NFD/NFC, khoảng trắng thừa, MSSV viết thường</td>
+              <td><code>BE/tests/normalizer.test.ts</code> + E2E</td>
+              <td class="mono">200 OK · Khớp chính xác cử tri</td>
+              <td><span class="badge ok">PASS</span></td>
+            </tr>
+            <tr>
+              <td>Tự bình chọn nhóm mình (kể cả giả mạo <code>voterGroupId</code>)</td>
+              <td><code>BE/tests/anti-cheating.test.ts</code> + E2E</td>
+              <td class="mono">403 SELF_VOTE_FORBIDDEN</td>
+              <td><span class="badge ok">PASS</span></td>
+            </tr>
+            <tr>
+              <td>10 request <code>POST /api/votes</code> song song cùng 1 MSSV</td>
+              <td><code>Promise.all</code> race-condition test</td>
+              <td class="mono">1 × 201 Created · 9 × 409 ALREADY_VOTED</td>
+              <td><span class="badge ok">PASS</span></td>
+            </tr>
+            <tr>
+              <td>Bình chọn khi đóng cổng &amp; vượt ngưỡng Rate Limit</td>
+              <td><code>BE/tests/anti-cheating.test.ts</code></td>
+              <td class="mono">403 VOTING_CLOSED · 429 RATE_LIMITED</td>
+              <td><span class="badge ok">PASS</span></td>
+            </tr>
+            <tr>
+              <td>Bảo mật <code>/admin</code>, Blind Mode &amp; Xuất Báo cáo HTML</td>
+              <td><code>BE/tests/admin-and-api.test.ts</code> + E2E</td>
+              <td class="mono">401 unauth · HttpOnly · 200 text/html</td>
+              <td><span class="badge ok">PASS</span></td>
+            </tr>
+            <tr>
+              <td>GitHub Actions CI (<code>BE</code> + <code>FE</code> jobs)</td>
+              <td><a href="https://github.com/VectorNguyen/AI_MODERN-_VOTING/actions" target="_blank" rel="noopener noreferrer">GitHub Actions Workflows</a></td>
+              <td class="mono">Cả 2 job BE &amp; FE xanh</td>
+              <td><span class="badge ok">GREEN</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 6: GitHub Project #5 Backlog 100% Done -->
+    <section id="backlog" class="section">
+      <span class="section-tag">06 · Delivery Tracking</span>
+      <h2>Bảng Hoàn Thành 100% Backlog trên GitHub Project #5</h2>
+      <p class="section-lead">
+        Toàn bộ Epic, Release Verification Ticket và 8 Stories (<code>S1..S8</code>) trên <a href="https://github.com/users/VectorNguyen/projects/5" target="_blank" rel="noopener noreferrer">GitHub Project #5</a> đã hoàn tất và đóng kèm bằng chứng.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Issue</th>
+              <th>Hạng mục</th>
+              <th>Phân loại</th>
+              <th>Trạng thái Project #5</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><a href="https://github.com/VectorNguyen/AI_MODERN-_VOTING/issues/10" target="_blank" rel="noopener noreferrer">#10</a></td>
+              <td><strong>Sprint 2026-W49 Umbrella Epic:</strong> Ship Website Bình Chọn Sản Phẩm Web AI Thực Chiến MVP</td>
+              <td><span class="badge info">epic · sprint</span></td>
+              <td><span class="badge ok">Done · Closed</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><a href="https://github.com/VectorNguyen/AI_MODERN-_VOTING/issues/9" target="_blank" rel="noopener noreferrer">#9</a></td>
+              <td><strong>Release Verification Ticket:</strong> Kiểm định 5 hạng mục triển khai trên môi trường thật</td>
+              <td><span class="badge info">epic · release</span></td>
+              <td><span class="badge ok">Done · Verified</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><a href="https://github.com/VectorNguyen/AI_MODERN-_VOTING/issues/1" target="_blank" rel="noopener noreferrer">#1</a></td>
+              <td><code>[S1]</code> Hợp đồng API, Zod schemas &amp; DDL CSDL nền tảng</td>
+              <td><span class="badge info">area:contract</span></td>
+              <td><span class="badge ok">Done</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><a href="https://github.com/VectorNguyen/AI_MODERN-_VOTING/issues/2" target="_blank" rel="noopener noreferrer">#2</a></td>
+              <td><code>[S2]</code> Đồng bộ Google Sheet CSV (forward-fill + NFC), SQLite store &amp; read cache</td>
+              <td><span class="badge info">area:backend</span></td>
+              <td><span class="badge ok">Done</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><a href="https://github.com/VectorNguyen/AI_MODERN-_VOTING/issues/3" target="_blank" rel="noopener noreferrer">#3</a></td>
+              <td><code>[S3]</code> Động cơ chống gian lận 4 lớp, khóa nguyên tử chống race-condition, rate limit &amp; Audit Log</td>
+              <td><span class="badge warn">security · anti-cheating</span></td>
+              <td><span class="badge ok">Done</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><a href="https://github.com/VectorNguyen/AI_MODERN-_VOTING/issues/4" target="_blank" rel="noopener noreferrer">#4</a></td>
+              <td><code>[S4]</code> Giao diện Showcase Dark Luxury Glassmorphism &amp; hiệu ứng Framer Motion</td>
+              <td><span class="badge info">area:frontend</span></td>
+              <td><span class="badge ok">Done</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><a href="https://github.com/VectorNguyen/AI_MODERN-_VOTING/issues/5" target="_blank" rel="noopener noreferrer">#5</a></td>
+              <td><code>[S5]</code> Thanh xác thực sinh viên, khóa tự vote nhóm mình, Modal xác nhận, Confetti &amp; Biên nhận</td>
+              <td><span class="badge info">area:frontend · anti-cheating</span></td>
+              <td><span class="badge ok">Done</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><a href="https://github.com/VectorNguyen/AI_MODERN-_VOTING/issues/6" target="_blank" rel="noopener noreferrer">#6</a></td>
+              <td><code>[S6]</code> Bảng xếp hạng Realtime SSE, Top 3 Podium kim loại, Blind Mode &amp; Public Audit Log</td>
+              <td><span class="badge info">area:realtime</span></td>
+              <td><span class="badge ok">Done</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><a href="https://github.com/VectorNguyen/AI_MODERN-_VOTING/issues/7" target="_blank" rel="noopener noreferrer">#7</a></td>
+              <td><code>[S7]</code> Cổng quản trị <code>/admin</code> (HttpOnly Cookie), đồng bộ Sheet, gắn Link Demo &amp; Xuất báo cáo HTML</td>
+              <td><span class="badge info">area:admin</span></td>
+              <td><span class="badge ok">Done</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><a href="https://github.com/VectorNguyen/AI_MODERN-_VOTING/issues/8" target="_blank" rel="noopener noreferrer">#8</a></td>
+              <td><code>[S8]</code> Dockerfiles multi-stage, Docker Compose, GitHub Actions CI &amp; Playwright E2E Suite</td>
+              <td><span class="badge info">ci · devops</span></td>
+              <td><span class="badge ok">Done</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 7: Quick Start -->
+    <section id="khoi-chay" class="section">
+      <span class="section-tag">07 · Operations &amp; Quick Start</span>
+      <h2>Hướng Dẫn Khởi Chạy Nhanh (npm &amp; Docker Compose)</h2>
+      <p class="section-lead">
+        Chạy toàn bộ hệ thống chỉ với vài lệnh chuẩn; không hardcode thông tin nhạy cảm trong mã nguồn.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Cách 1: Khởi chạy bằng Docker Compose (Khuyên dùng)</h3>
+          <pre><code>git clone https://github.com/VectorNguyen/AI_MODERN-_VOTING.git
+cd AI_MODERN-_VOTING
+cp .env.example .env
+docker compose up --build</code></pre>
+          <ul style="margin-top:10px">
+            <li>Frontend: <span class="mono">http://localhost:3000</span></li>
+            <li>Backend Health: <span class="mono">http://localhost:4000/api/health</span></li>
+            <li>Admin Portal: <span class="mono">http://localhost:3000/admin</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Cách 2: Chạy phát triển Local (Node.js 24+)</h3>
+          <pre><code>npm install
+npm run dev:be     # Terminal 1 (Port 4000)
+npm run dev:fe     # Terminal 2 (Port 3000)
+
+# Kiểm duyệt chất lượng toàn diện:
+npm run typecheck &amp;&amp; npm test &amp;&amp; npm run build</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Báo cáo tổng kết dự án AI Modern Voting · Standalone HTML (hoạt động 100% offline, tối ưu thuyết trình &amp; xuất PDF bằng Ctrl + P).
+    </footer>
+  </main>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()" role="dialog" aria-label="Phóng to ảnh chụp màn hình">
+    <img id="lightbox-img" alt="Ảnh phóng to" />
+  </div>
+
+  <script>
+    function openLightbox(wrap) {
+      var img = wrap.querySelector("img");
+      if (!img) return;
+      var lb = document.getElementById("lightbox");
+      var target = document.getElementById("lightbox-img");
+      target.src = img.src;
+      target.alt = img.alt;
+      lb.classList.add("open");
+    }
+    function closeLightbox() {
+      var lb = document.getElementById("lightbox");
+      var target = document.getElementById("lightbox-img");
+      lb.classList.remove("open");
+      target.removeAttribute("src");
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+</html>

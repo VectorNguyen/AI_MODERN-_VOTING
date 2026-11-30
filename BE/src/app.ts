@@ -11,7 +11,7 @@ import type { AppConfig } from "./config.js";
 import type { VotingDatabase } from "./db.js";
 import { hashIp, validateDemoUrl } from "./normalizer.js";
 import { SlidingWindowRateLimiter } from "./rate-limiter.js";
-import { generateHtmlReport } from "./report.js";
+import { buildReportFilename, generateHtmlReport } from "./report.js";
 import type { SheetSyncService } from "./sheet-sync.js";
 
 const VerifyVoterSchema = z.object({
@@ -461,13 +461,15 @@ export function createApp(deps: AppDependencies): {
     res.json(db.getAdminAuditLogs({ outcome, errorCode, limit }));
   });
 
-  // 12. Admin Export HTML Gala Report (matches Stitch /admin "Xuất báo cáo HTML")
-  app.get("/api/admin/report.html", requireAdmin, (_req, res) => {
-    const html = generateHtmlReport(db);
+  // 12. Admin Export HTML Gala Report (supports ?preview=1 inline view or attachment download)
+  app.get("/api/admin/report.html", requireAdmin, (req, res) => {
+    const html = generateHtmlReport(db, { sheetUrl: config.googleSheetCsvUrl });
+    const filename = buildReportFilename();
+    const isPreview = req.query.preview === "1" || req.query.preview === "true";
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader(
       "Content-Disposition",
-      `attachment; filename="ai-thuc-chien-voting-report.html"`
+      `${isPreview ? "inline" : "attachment"}; filename="${filename}"`
     );
     res.send(html);
   });

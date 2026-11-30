@@ -137,10 +137,26 @@ describe("Admin Auth, Sheet Sync Overrides, Blind Mode & Report API", () => {
     expect(auditRes.status).toBe(200);
     expect(auditRes.body.fraudStats.byErrorCode.SELF_VOTE_FORBIDDEN).toBe(1);
 
+    const unauthReport = await request(app).get("/api/admin/report.html");
+    expect(unauthReport.status).toBe(401);
+
     const reportRes = await agent.get("/api/admin/report.html");
     expect(reportRes.status).toBe(200);
-    expect(reportRes.headers["content-type"]).toContain("text/html");
-    expect(reportRes.text).toContain("Báo Cáo Bình Chọn Sản Phẩm Web");
+    expect(reportRes.headers["content-type"]).toContain("text/html; charset=utf-8");
+    expect(reportRes.headers["content-disposition"]).toMatch(
+      /^attachment; filename="ai-modern-voting-report-\d{8}-\d{4}\.html"$/
+    );
+    expect(reportRes.text).toContain("Báo Cáo Kết Quả Bình Chọn Sản Phẩm Web");
+    expect(reportRes.text).toContain("Sân Khấu Top 3 Podium");
+    expect(reportRes.text).toContain("<svg class=\"bar-chart\"");
+    expect(reportRes.text).toContain("@media print");
     expect(reportRes.text).toContain("VETERAN");
+    expect(reportRes.text).toContain("SELF_VOTE_FORBIDDEN");
+
+    const previewRes = await agent.get("/api/admin/report.html?preview=1");
+    expect(previewRes.status).toBe(200);
+    expect(previewRes.headers["content-disposition"]).toMatch(
+      /^inline; filename="ai-modern-voting-report-\d{8}-\d{4}\.html"$/
+    );
   });
 });

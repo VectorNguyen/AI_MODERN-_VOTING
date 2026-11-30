@@ -305,13 +305,23 @@ export function AdminConsole() {
           </button>
 
           <a
+            href="/api/admin/report.html?preview=1"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="admin-preview-html"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-indigo-400/35 bg-indigo-500/15 px-4 py-2 text-sm font-semibold text-indigo-100 transition hover:border-indigo-300/60 hover:bg-indigo-500/25"
+          >
+            <Eye className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+            Xem trước Báo cáo
+          </a>
+
+          <a
             href="/api/admin/report.html"
-            download="ai-thuc-chien-voting-report.html"
             data-testid="admin-export-html"
             className="cta-gradient inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition"
           >
             <FileCode2 className="h-4 w-4" aria-hidden="true" />
-            Xuất báo cáo HTML
+            Tải xuống Báo cáo HTML
           </a>
 
           <button
