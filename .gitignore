@@ -1,0 +1,14 @@
+node_modules/
+.next/
+dist/
+coverage/
+*.db
+*.db-shm
+*.db-wal
+BE/data/
+.env
+.env.local
+.env.*.local
+npm-debug.log*
+.DS_Store
+Thumbs.db

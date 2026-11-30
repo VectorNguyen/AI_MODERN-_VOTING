@@ -1,0 +1,25 @@
+{
+  "name": "ai-modern-voting",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "BE",
+    "FE"
+  ],
+  "scripts": {
+    "dev:be": "npm run dev --workspace=BE",
+    "dev:fe": "npm run dev --workspace=FE",
+    "typecheck": "npm run typecheck --workspace=BE && npm run typecheck --workspace=FE",
+    "test": "npm run test --workspace=BE && npm run test --workspace=FE",
+    "build": "npm run build --workspace=BE && npm run build --workspace=FE",
+    "typecheck:be": "npm run typecheck --workspace=BE",
+    "typecheck:fe": "npm run typecheck --workspace=FE",
+    "test:be": "npm run test --workspace=BE",
+    "test:fe": "npm run test --workspace=FE",
+    "build:be": "npm run build --workspace=BE",
+    "build:fe": "npm run build --workspace=FE"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  }
+}
