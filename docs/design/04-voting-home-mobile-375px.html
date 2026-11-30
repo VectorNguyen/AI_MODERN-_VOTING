@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Cổng Bình Chọn · AI Thực Chiến Awards (Mobile)</title>
+  <!-- Google Fonts: Be Vietnam Pro & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070A12',
+            cardbg: 'rgba(15, 23, 42, 0.65)',
+            glassborder: 'rgba(255, 255, 255, 0.08)',
+            primary: '#6366F1',
+            cyanAccent: '#22D3EE',
+            emeraldGlow: '#10B981',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Utilities & Glass Effects */
+    body {
+      background-color: #070A12;
+      color: #F8FAFC;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-panel-elevated {
+      background: rgba(30, 41, 59, 0.55);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .glass-input {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+    }
+    .glass-input:focus {
+      border-color: rgba(99, 102, 241, 0.6);
+      box-shadow: 0 0 15px rgba(99, 102, 241, 0.25);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #FFFFFF 20%, #A5B4FC 60%, #22D3EE 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-gradient {
+      background: linear-gradient(135deg, #6366F1 0%, #22D3EE 100%);
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+    }
+    .btn-gradient:active {
+      transform: scale(0.98);
+      box-shadow: 0 2px 10px rgba(99, 102, 241, 0.5);
+    }
+
+    .live-dot {
+      box-shadow: 0 0 10px #10B981, 0 0 20px #10B981;
+    }
+
+    /* Ambient glowing orbs */
+    .glow-orb-indigo {
+      position: fixed;
+      top: -100px;
+      right: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, rgba(99, 102, 241, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glow-orb-cyan {
+      position: fixed;
+      top: 450px;
+      left: -120px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.12) 0%, rgba(34, 211, 238, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#070A12] text-slate-100 flex justify-center selection:bg-indigo-500/30 selection:text-cyan-300">
+
+  <!-- Background Ambience -->
+  <div class="glow-orb-indigo"></div>
+  <div class="glow-orb-cyan"></div>
+
+  <!-- Mobile Wrapper (Strict 375px responsive canvas container, zero horizontal overflow) -->
+  <div class="w-full max-w-[375px] min-h-screen relative flex flex-col z-10 pb-12 shadow-2xl border-x border-white/[0.04]">
+
+    <!-- 1. COMPACT STICKY GLASS TOP HEADER -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-white/[0.08] backdrop-blur-xl px-4 pt-3.5 pb-2.5 shadow-lg shadow-black/40">
+      <!-- Top Row: Brand & Status -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <!-- Logo Icon -->
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500/30 to-cyan-500/20 border border-white/10 flex items-center justify-center p-1.5 shadow-sm">
+            <svg class="w-full h-full text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+          <div>
+            <span class="text-sm font-extrabold tracking-wider bg-gradient-to-r from-white via-indigo-100 to-cyan-300 bg-clip-text text-transparent">AI THỰC CHIẾN</span>
+            <span class="text-[9px] font-mono px-1.5 py-0.5 ml-1 bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded font-semibold">PRO</span>
+          </div>
+        </div>
+
+        <!-- Pulsing Live Pill -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500 live-dot"></span>
+          </span>
+          <span class="text-[11px] font-medium text-emerald-400 tracking-tight">Đang mở</span>
+        </div>
+      </div>
+
+      <!-- Segmented Pill Tab Bar -->
+      <nav class="mt-3 p-1 rounded-xl bg-slate-900/80 border border-white/[0.06] grid grid-cols-3 gap-1">
+        <a href="#binh-chon" class="text-center py-2 rounded-lg text-xs font-semibold bg-gradient-to-r from-indigo-600/90 to-indigo-500/80 text-white shadow-md shadow-indigo-600/25 border border-indigo-400/30 flex items-center justify-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          Bình chọn
+        </a>
+        <a href="#xep-hang" class="text-center py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition-colors flex items-center justify-center gap-1">
+          <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+          Xếp hạng
+        </a>
+        <a href="#quan-tri" class="text-center py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition-colors flex items-center justify-center gap-1">
+          <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path></svg>
+          Quản trị
+        </a>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="px-3.5 pt-4 space-y-4">
+
+      <!-- 2. MOBILE HERO SECTION -->
+      <section class="space-y-3">
+        <!-- Badge Tag -->
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/25">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          <span class="text-[10px] font-semibold tracking-wider text-indigo-300 uppercase">Gala Báo Cáo Cuối Kỳ 2025</span>
+        </div>
+
+        <!-- Headline & Subtitle -->
+        <div>
+          <h1 class="text-[22px] font-extrabold leading-tight tracking-tight gradient-text">
+            Bình Chọn Sản Phẩm<br>AI Thực Chiến
+          </h1>
+          <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+            Hệ thống bỏ phiếu minh bạch mã hoá SHA-256 dành cho sinh viên và hội đồng cố vấn.
+          </p>
+        </div>
+
+        <!-- 3-Column Compact Glass KPI Strip in JetBrains Mono -->
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <!-- KPI 1 -->
+          <div class="glass-panel rounded-xl p-2.5 text-center border-white/[0.08]">
+            <div class="text-[9px] uppercase tracking-wider text-slate-400 font-sans font-medium flex items-center justify-center gap-1">
+              <span class="w-1 h-1 rounded-full bg-emerald-400"></span>
+              Đã nộp
+            </div>
+            <div class="font-mono text-sm font-bold text-white mt-0.5">28<span class="text-[10px] text-slate-400">/33</span></div>
+            <div class="text-[9px] font-mono text-slate-400">Cử tri</div>
+          </div>
+
+          <!-- KPI 2 -->
+          <div class="glass-panel rounded-xl p-2.5 text-center border-white/[0.08]">
+            <div class="text-[9px] uppercase tracking-wider text-slate-400 font-sans font-medium flex items-center justify-center gap-1">
+              <span class="w-1 h-1 rounded-full bg-indigo-400"></span>
+              Đề tài
+            </div>
+            <div class="font-mono text-sm font-bold text-cyan-300 mt-0.5">07</div>
+            <div class="text-[9px] font-sans text-indigo-300/80 font-medium">100% Sẵn sàng</div>
+          </div>
+
+          <!-- KPI 3 -->
+          <div class="glass-panel rounded-xl p-2.5 text-center border-white/[0.08]">
+            <div class="text-[9px] uppercase tracking-wider text-slate-400 font-sans font-medium flex items-center justify-center gap-1">
+              <span class="w-1 h-1 rounded-full bg-cyan-400"></span>
+              Tỷ lệ
+            </div>
+            <div class="font-mono text-sm font-bold text-emerald-400 mt-0.5">84.8%</div>
+            <div class="text-[9px] font-mono text-emerald-400/80">+4.2% / 1h</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. COMPACT GLASS "XÁC THỰC SINH VIÊN" CARD -->
+      <section class="glass-panel-elevated rounded-2xl p-3 border border-indigo-500/20 shadow-lg shadow-indigo-950/20">
+        <div class="flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <!-- Emerald Shield Icon -->
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex-shrink-0 flex items-center justify-center text-emerald-400 shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+              </svg>
+            </div>
+            <!-- Identity Info -->
+            <div class="truncate">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-bold text-white tracking-tight truncate">Huỳnh Khắc Kiệt</span>
+                <span class="text-[9px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 font-semibold border border-emerald-500/30">Cử tri</span>
+              </div>
+              <div class="text-[10px] font-mono text-indigo-300 truncate mt-0.5">
+                CE200178 · Nhóm 1 (Anti-Antigravity)
+              </div>
+            </div>
+          </div>
+
+          <!-- Small Action Button "Đổi" (min 48px tap target accessible wrapper) -->
+          <button type="button" class="flex-shrink-0 min-h-[44px] min-w-[48px] px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 text-xs font-semibold text-slate-300 border border-white/10 active:scale-95 transition-all flex items-center justify-center gap-1">
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+            Đổi
+          </button>
+        </div>
+
+        <!-- Rule Notice -->
+        <div class="mt-2.5 pt-2 border-t border-white/[0.06] flex items-center gap-1.5 text-[10px] text-amber-300/90">
+          <svg class="w-3.5 h-3.5 flex-shrink-0 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+          <span>Quy chế: Mỗi cử tri 1 phiếu duy nhất &amp; <strong>không tự vote nhóm mình</strong>.</span>
+        </div>
+      </section>
+
+      <!-- 4. SEARCH BAR -->
+      <section class="relative">
+        <div class="relative flex items-center">
+          <svg class="absolute left-3.5 w-4 h-4 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          <input type="text" placeholder="Tìm nhóm, đề tài, thành viên..." class="w-full h-12 pl-10 pr-4 glass-input rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none transition-all">
+          <span class="absolute right-3 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-white/5">07 Đội</span>
+        </div>
+      </section>
+
+      <!-- 5. SMOOTH 1-COLUMN VERTICAL STACK OF TEAM CARDS -->
+      <section class="space-y-4 pt-1">
+
+        <!-- CARD 1: Nhóm 1 — Anti-Antigravity (Voter's OWN team, subtle frosted locked styling) -->
+        <article class="glass-panel rounded-2xl p-4 border border-amber-500/20 relative overflow-hidden bg-slate-900/40">
+          <!-- Subtle Frosted Ambient Indicator -->
+          <div class="absolute -right-12 -top-12 w-28 h-28 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+          <!-- Top Badge & Vote Count -->
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              <svg class="w-3 h-3 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+              Nhóm 1 · Nhóm của bạn
+            </span>
+            <span class="font-mono text-xs font-semibold text-slate-300 bg-white/[0.04] px-2 py-0.5 rounded border border-white/5">
+              09 phiếu
+            </span>
+          </div>
+
+          <!-- Team Title & Topic -->
+          <div class="mt-3">
+            <h2 class="text-base font-bold text-white">Nhóm 1: Anti-Antigravity</h2>
+            <p class="text-xs font-medium text-cyan-300/90 mt-0.5">Trợ lý học tập AI đa phương thức</p>
+            <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+              Tích hợp AI: tự động bóc tách tài liệu giảng dạy, kiến tạo bản đồ tư duy mindmap thông minh và sinh mock test cá nhân hoá.
+            </p>
+          </div>
+
+          <!-- Compact Member Chips -->
+          <div class="mt-3 pt-2.5 border-t border-white/[0.06]">
+            <div class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold mb-1.5">Thành viên đề tài:</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[10px] px-2 py-0.8 rounded-md bg-amber-500/20 text-amber-200 border border-amber-500/30 font-medium">Huỳnh Khắc Kiệt (Lead)</span>
+              <span class="text-[10px] px-2 py-0.8 rounded-md bg-slate-800/70 text-slate-300 border border-white/5">Nguyễn Khắc Thành</span>
+              <span class="text-[10px] px-2 py-0.8 rounded-md bg-slate-800/70 text-slate-300 border border-white/5">Huỳnh Hữu Phúc</span>
+              <span class="text-[10px] px-2 py-0.8 rounded-md bg-slate-800/70 text-slate-300 border border-white/5">Nguyễn Hà Cao Kỳ</span>
+            </div>
+          </div>
+
+          <!-- Tech stack tags -->
+          <div class="flex items-center gap-1.5 mt-2.5">
+            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Next.js 14</span>
+            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">FastAPI</span>
+            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Gemini 1.5</span>
+            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Pinecone</span>
+          </div>
+
+          <!-- Actions: Secondary Demo + Disabled Lock Button (Thumb-friendly >=48px) -->
+          <div class="mt-3.5 space-y-2">
+            <!-- Full-width Secondary Button -->
+            <a href="https://anti-antigravity.vercel.app" target="_blank" class="w-full h-12 rounded-xl glass-panel hover:bg-slate-800/60 active:scale-[0.99] text-xs font-semibold text-slate-200 flex items-center justify-center gap-2 border border-white/10 transition-all">
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+              Xem Web Demo Thực Chiến
+            </a>
+
+            <!-- Full-width Disabled Frosted Lock Button -->
+            <button disabled class="w-full h-12 rounded-xl bg-slate-900/60 border border-white/[0.08] text-xs font-medium text-slate-400 flex items-center justify-center gap-2 cursor-not-allowed opacity-80">
+              <svg class="w-4 h-4 text-amber-400/80" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+              <span>Nhóm của bạn — Không thể tự vote</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 2: Nhóm 2 — VETERAN (Active Votable Card) -->
+        <article class="glass-panel rounded-2xl p-4 border border-indigo-500/30 relative overflow-hidden bg-slate-900/60 shadow-xl shadow-indigo-950/30">
+          <!-- Subtle Glowing Indigo Orb -->
+          <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-indigo-500/15 rounded-full blur-2xl pointer-events-none"></div>
+
+          <!-- Top Badge & Vote Count -->
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+              Nhóm 2 · Đang tranh tài
+            </span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Hạng 2</span>
+              <span class="font-mono text-xs font-semibold text-slate-200 bg-white/[0.04] px-2 py-0.5 rounded border border-white/5">
+                08 phiếu
+              </span>
+            </div>
+          </div>
+
+          <!-- Team Title & Topic -->
+          <div class="mt-3">
+            <div class="flex items-center gap-1.5">
+              <h2 class="text-base font-bold text-white">Nhóm 2: VETERAN</h2>
+              <svg class="w-4 h-4 text-cyan-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+            </div>
+            <p class="text-xs font-medium text-cyan-300/90 mt-0.5">Nền tảng phân tích CV &amp; phỏng vấn AI</p>
+            <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+              Mô phỏng phòng vấn thời gian thực với trợ lý AI voice-to-voice, chấm điểm phản xạ và định hướng lộ trình thăng tiến nghề nghiệp.
+            </p>
+          </div>
+
+          <!-- Member Chips -->
+          <div class="mt-3 pt-2.5 border-t border-white/[0.06]">
+            <div class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold mb-1.5">Thành viên đề tài:</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[10px] px-2 py-0.8 rounded-md bg-indigo-500/20 text-indigo-200 border border-indigo-500/30 font-medium">Nguyễn Văn Minh Tâm (Lead)</span>
+              <span class="text-[10px] px-2 py-0.8 rounded-md bg-slate-800/70 text-slate-300 border border-white/5">Nguyễn Lê Kỳ Thư</span>
+              <span class="text-[10px] px-2 py-0.8 rounded-md bg-slate-800/70 text-slate-300 border border-white/5">Quách Thế Đương</span>
+              <span class="text-[10px] px-2 py-0.8 rounded-md bg-slate-800/70 text-slate-300 border border-white/5">Ngô Thị Kim Ngân</span>
+            </div>
+          </div>
+
+          <!-- Tech stack tags -->
+          <div class="flex items-center gap-1.5 mt-2.5">
+            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">React 18</span>
+            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Whisper AI</span>
+            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Claude 3.5</span>
+            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">WebRTC</span>
+          </div>
+
+          <!-- Actions: Secondary Demo + Glowing Gradient Vote Button (Thumb-friendly >=48px) -->
+          <div class="mt-3.5 space-y-2">
+            <!-- Full-width Glass Demo Button -->
+            <a href="https://veteran-ai.vercel.app" target="_blank" class="w-full h-12 rounded-xl glass-panel hover:bg-slate-800/60 active:scale-[0.99] text-xs font-semibold text-slate-200 flex items-center justify-center gap-2 border border-white/10 transition-all">
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+              Xem Web Demo
+            </a>
+
+            <!-- Full-width Glowing Gradient Vote Button -->
+            <button type="button" class="w-full h-12 rounded-xl btn-gradient text-xs font-bold text-white flex items-center justify-center gap-2 transition-all">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              <span>Bình chọn ngay cho Nhóm 2</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 3: Nhóm 3 — TopDev (Peeking cleanly below with spacious 1-column rhythm) -->
+        <article class="glass-panel rounded-2xl p-4 border border-white/[0.08] relative overflow-hidden bg-slate-900/50 shadow-md">
+          <!-- Top Badge & Vote Count -->
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              <svg class="w-3 h-3 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+              Top 1 Bình chọn · Dẫn đầu
+            </span>
+            <span class="font-mono text-xs font-semibold text-cyan-300 bg-cyan-950/40 px-2 py-0.5 rounded border border-cyan-500/30">
+              11 phiếu
+            </span>
+          </div>
+
+          <!-- Team Title & Topic -->
+          <div class="mt-3">
+            <h2 class="text-base font-bold text-white">Nhóm 3: TopDev</h2>
+            <p class="text-xs font-medium text-cyan-300/90 mt-0.5">Realtime Code Reviewer &amp; Security Auditing</p>
+            <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+              Hệ thống AI tự động phát hiện lỗ hổng bảo mật, đánh giá độ phức tạp thuật toán và refactor source code thông minh qua GitHub PRs.
+            </p>
+          </div>
+
+          <!-- Member Chips -->
+          <div class="mt-3 pt-2.5 border-t border-white/[0.06]">
+            <div class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold mb-1.5">Thành viên đề tài:</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[10px] px-2 py-0.8 rounded-md bg-indigo-500/20 text-indigo-200 border border-indigo-500/30 font-medium">Hồ Quang Thành (Lead)</span>
+              <span class="text-[10px] px-2 py-0.8 rounded-md bg-slate-800/70 text-slate-300 border border-white/5">Trần Thiện Nhân</span>
+              <span class="text-[10px] px-2 py-0.8 rounded-md bg-slate-800/70 text-slate-300 border border-white/5">Nguyễn Hùng Nhân</span>
+            </div>
+          </div>
+
+          <!-- Tech stack tags -->
+          <div class="flex items-center gap-1.5 mt-2.5">
+            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Python 3.11</span>
+            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Tree-sitter</span>
+            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">DeepSeek-Coder</span>
+          </div>
+
+          <!-- Actions: Secondary Demo + Glowing Vote Button (Thumb-friendly >=48px) -->
+          <div class="mt-3.5 space-y-2">
+            <a href="https://topdev-ai.app" target="_blank" class="w-full h-12 rounded-xl glass-panel hover:bg-slate-800/60 active:scale-[0.99] text-xs font-semibold text-slate-200 flex items-center justify-center gap-2 border border-white/10 transition-all">
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+              Xem Web Demo
+            </a>
+
+            <button type="button" class="w-full h-12 rounded-xl btn-gradient text-xs font-bold text-white flex items-center justify-center gap-2 transition-all">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              <span>Bình chọn ngay cho Nhóm 3</span>
+            </button>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Security Guarantee Footer Banner -->
+      <footer class="mt-6 pt-4 pb-2 border-t border-white/[0.08] text-center space-y-2">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/80 border border-white/[0.08] text-[10px] text-slate-400">
+          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+          <span class="font-mono">SHA-256 Verified · 100% Minh Bạch</span>
+        </div>
+        <p class="text-[10px] text-slate-500">
+          © 2025 Gala AI Thực Chiến · Trường CNTT
+        </p>
+      </footer>
+
+    </main>
+
+  </div>
+
+</body>
+</html>
