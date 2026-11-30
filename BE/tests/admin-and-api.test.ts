@@ -159,4 +159,61 @@ describe("Admin Auth, Sheet Sync Overrides, Blind Mode & Report API", () => {
       /^inline; filename="ai-modern-voting-report-\d{8}-\d{4}\.html"$/
     );
   });
+
+  it("preserves existing votes when Admin syncs updated Google Sheet with new students", async () => {
+    const updatedCsv =
+      REAL_SHEET_CSV +
+      `\n,Nhóm 8,1,NewWave,Trần Minh Tân,SE229999,AI Tutor Mới,,,,`;
+
+    let currentCsv = REAL_SHEET_CSV;
+    const config = loadConfig({
+      ADMIN_USERNAME: "admin",
+      ADMIN_PASSWORD: "super-secret-password",
+      SESSION_SECRET: "test-session-secret-32-characters-long!",
+      INITIAL_VOTING_OPEN: "true",
+    });
+    const syncService = new SheetSyncService(
+      db,
+      "https://example.test/sheet.csv",
+      async () => currentCsv
+    );
+    const { app } = createApp({ config, db, syncService });
+    const agent = request.agent(app);
+    await agent
+      .post("/api/admin/login")
+      .send({ username: "admin", password: "super-secret-password" });
+
+    // Cast a vote before Sheet update
+    const beforeVote = await request(app).post("/api/votes").send({
+      fullName: "Huỳnh Khắc Kiệt",
+      mssv: "CE200178",
+      targetGroupId: "nhom-2",
+    });
+    expect(beforeVote.status).toBe(201);
+
+    // Sheet adds Nhóm 8 + new student -> Admin clicks Sync Sheet
+    currentCsv = updatedCsv;
+    const syncRes = await agent.post("/api/admin/sync-sheet");
+    expect(syncRes.status).toBe(200);
+    expect(syncRes.body.groupCount).toBe(8);
+
+    // Previous vote is preserved AND previous voter still cannot vote a second time
+    const dupCheck = await request(app).post("/api/votes").send({
+      fullName: "Huỳnh Khắc Kiệt",
+      mssv: "CE200178",
+      targetGroupId: "nhom-8",
+    });
+    expect(dupCheck.status).toBe(409);
+
+    // Newly synced student can immediately vote
+    const newVote = await request(app).post("/api/votes").send({
+      fullName: "Trần Minh Tân",
+      mssv: "SE229999",
+      targetGroupId: "nhom-2",
+    });
+    expect(newVote.status).toBe(201);
+
+    const lb = await request(app).get("/api/leaderboard");
+    expect(lb.body.totalVotes).toBe(2);
+  });
 });

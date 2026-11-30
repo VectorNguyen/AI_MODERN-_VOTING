@@ -321,7 +321,7 @@ export function AdminConsole() {
             className="cta-gradient inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition"
           >
             <FileCode2 className="h-4 w-4" aria-hidden="true" />
-            Tải xuống Báo cáo HTML
+            Tải Báo cáo HTML
           </a>
 
           <button

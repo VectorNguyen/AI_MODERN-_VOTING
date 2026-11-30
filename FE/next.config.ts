@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
-const beInternalUrl = process.env.BE_INTERNAL_URL || "http://127.0.0.1:4000";
+const backendUrl = (
+  process.env.BACKEND_URL ||
+  process.env.BE_INTERNAL_URL ||
+  "http://127.0.0.1:4000"
+).replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -9,7 +13,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/api/:path*",
-        destination: `${beInternalUrl}/api/:path*`,
+        destination: `${backendUrl}/api/:path*`,
       },
     ];
   },
