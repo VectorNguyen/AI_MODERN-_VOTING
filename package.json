@@ -7,6 +7,7 @@
     "FE"
   ],
   "scripts": {
+    "dev": "node scripts/dev.mjs",
     "dev:be": "npm run dev --workspace=BE",
     "dev:fe": "npm run dev --workspace=FE",
     "typecheck": "npm run typecheck --workspace=BE && npm run typecheck --workspace=FE",
