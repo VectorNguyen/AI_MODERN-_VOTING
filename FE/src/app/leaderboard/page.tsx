@@ -55,10 +55,10 @@ export default function LeaderboardPage() {
       setLiveConnected(false);
     }
 
-    // Light fallback polling every 12s in case SSE proxy drops
+    // Polling refresh every 5s so realtime rankings stay snappy on both SSE and Vercel Serverless
     const poll = setInterval(() => {
       void loadLeaderboard();
-    }, 12_000);
+    }, 5_000);
 
     return () => {
       es?.close();
